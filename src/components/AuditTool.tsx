@@ -6,6 +6,7 @@ import type { Dictionary } from "@/lib/dictionaries";
 import type { Locale } from "@/lib/i18n";
 import { getAttribution, track } from "@/lib/analytics";
 import { inputCls, labelCls } from "./forms/submit";
+import { Turnstile, turnstileToken } from "./forms/Turnstile";
 import { Arrow, CtaLink } from "./CtaLink";
 
 type Props = { locale: Locale; t: Dictionary["audit"]; f: Dictionary["form"]; services: { slug: string; name: string }[]; cta: { start: string; book: string } };
@@ -47,8 +48,9 @@ export function AuditTool({ locale, t, f, services, cta }: Props) {
     }
   }
 
-  async function emailResults(e: React.FormEvent) {
+  async function emailResults(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const turnstile = turnstileToken(e.currentTarget);
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email)) return setErr(f.errors.email);
     if (!form.privacy_consent) return setErr(f.errors.consent);
     setErr("");
@@ -59,7 +61,7 @@ export function AuditTool({ locale, t, f, services, cta }: Props) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...getAttribution(), ...form, origin: "audit", preferred_language: locale, locale, consent_text: f.privacyConsent, page: location.pathname,
           description: `Digital presence self-assessment: ${overall}/100. Weakest: ${weak.map((c) => c.name).join(", ")}`,
-          audit: { overall, scores, answers } }),
+          audit: { overall, scores, answers }, turnstile }),
       });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "generic");
       setMail("sent");
@@ -149,6 +151,7 @@ export function AuditTool({ locale, t, f, services, cta }: Props) {
             <div><label className={labelCls} htmlFor="a-email">{f.email}</label><input id="a-email" type="email" dir="ltr" className={inputCls} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
             <label className="md:col-span-2 flex items-start gap-3 text-sm"><input type="checkbox" checked={form.privacy_consent} onChange={(e) => setForm({ ...form, privacy_consent: e.target.checked })} className="mt-1 h-4 w-4 accent-[var(--color-ochre)]" /><span>{f.privacyConsent}</span></label>
             <label className="md:col-span-2 flex items-start gap-3 text-sm text-ink-soft"><input type="checkbox" checked={form.marketing_consent} onChange={(e) => setForm({ ...form, marketing_consent: e.target.checked })} className="mt-1 h-4 w-4 accent-[var(--color-ochre)]" /><span>{f.marketingConsent}</span></label>
+            <div className="md:col-span-2"><Turnstile /></div>
             {err && <p className="md:col-span-2 text-sm text-red-900" role="alert">{err}</p>}
             <div className="md:col-span-2"><button type="submit" disabled={mail === "sending"} className="group inline-flex items-center gap-3 bg-ink px-7 py-3.5 text-paper hover:bg-ochre-deep disabled:opacity-60">{mail === "sending" ? f.submitting : t.emailSubmit}<Arrow /></button></div>
           </form>
