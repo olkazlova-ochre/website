@@ -18,7 +18,7 @@ export function ServiceSelector({ locale, t, services }: { locale: Locale; t: Di
   const [a, setA] = useState<string | null>(null);
   const [b, setB] = useState<string | null>(null);
   const result = a && b ? services.find((s) => s.slug === map[a][b]) : null;
-  const opt = (active: boolean) => `text-start px-5 py-3 border transition-colors ${active ? "bg-ink text-paper border-ink" : "border-ink/30 hover:border-ink"}`;
+  const opt = (active: boolean) => `text-start rounded-full px-5 py-3 border transition-colors ${active ? "bg-ink text-paper border-ink" : "border-ink/30 hover:border-ink"}`;
   return (
     <div className="grid gap-12 lg:grid-cols-12">
       <div className="lg:col-span-4">

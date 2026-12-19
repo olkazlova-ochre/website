@@ -14,10 +14,10 @@ type Props = {
 };
 
 const styles = {
-  primary: "bg-ink text-paper hover:bg-ochre-deep px-7 py-4",
-  secondary: "border border-ink/80 text-ink hover:bg-ink hover:text-paper px-7 py-4",
-  light: "bg-paper text-ink hover:bg-ochre-light px-7 py-4",
-  text: "text-ink underline decoration-ochre decoration-1 underline-offset-[6px] hover:decoration-2",
+  primary: "rounded-full bg-ochre text-paper hover:bg-ochre-light px-7 py-4 min-h-11",
+  secondary: "rounded-full border border-ink/40 text-ink hover:border-ochre hover:text-ochre px-7 py-4 min-h-11",
+  light: "rounded-full bg-paper text-ink hover:bg-oxblood px-7 py-4 min-h-11",
+  text: "text-ink underline decoration-ochre decoration-1 underline-offset-[6px] hover:decoration-2 py-2",
 };
 
 export function Arrow({ className = "" }: { className?: string }) {
@@ -29,7 +29,7 @@ export function Arrow({ className = "" }: { className?: string }) {
 }
 
 export function CtaLink({ href, children, cta, location, variant = "primary", className = "", external }: Props) {
-  const cls = `group inline-flex items-center gap-3 text-[0.95rem] tracking-wide transition-colors duration-300 ${styles[variant]} ${className}`;
+  const cls = `group inline-flex items-center gap-3 text-[0.95rem] font-medium tracking-wide transition-colors duration-300 ${styles[variant]} ${className}`;
   const onClick = () => track("cta_click", { cta, location });
   if (external)
     return (

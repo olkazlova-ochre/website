@@ -30,16 +30,16 @@ export function ContactDock({ whatsappNumber, telegramUrl, formHref, messages, t
       {open && (
         <div className="flex flex-col items-stretch gap-2 rise" role="menu">
           {wa && (
-            <a role="menuitem" href={wa} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_click", { location: "dock", topic: slug })} className="bg-paper border border-line shadow-lg px-5 py-3 text-sm hover:border-ochre">
+            <a role="menuitem" href={wa} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_click", { location: "dock", topic: slug })} className="rounded-full bg-paper-deep border border-line shadow-lg px-5 py-3 text-sm hover:border-ochre">
               {labels.whatsapp}
             </a>
           )}
           {telegramUrl && (
-            <a role="menuitem" href={telegramUrl} target="_blank" rel="noopener noreferrer" onClick={() => track("telegram_click", { location: "dock" })} className="bg-paper border border-line shadow-lg px-5 py-3 text-sm hover:border-ochre">
+            <a role="menuitem" href={telegramUrl} target="_blank" rel="noopener noreferrer" onClick={() => track("telegram_click", { location: "dock" })} className="rounded-full bg-paper-deep border border-line shadow-lg px-5 py-3 text-sm hover:border-ochre">
               {labels.telegram}
             </a>
           )}
-          <Link role="menuitem" href={formHref} onClick={() => track("cta_click", { cta: "start", location: "dock" })} className="bg-ink text-paper shadow-lg px-5 py-3 text-sm hover:bg-ochre-deep">
+          <Link role="menuitem" href={formHref} onClick={() => track("cta_click", { cta: "start", location: "dock" })} className="rounded-full bg-ink text-paper shadow-lg px-5 py-3 text-sm hover:bg-ochre">
             {labels.form}
           </Link>
         </div>

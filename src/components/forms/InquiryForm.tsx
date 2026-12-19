@@ -176,7 +176,7 @@ export function InquiryForm({ locale, t, budgets, preselect, links, labels }: Pr
       {err(k)}
     </div>
   );
-  const choice = (active: boolean) => `text-start px-5 py-4 border transition-colors ${active ? "bg-ink text-paper border-ink" : "border-ink/25 hover:border-ink"}`;
+  const choice = (active: boolean) => `text-start rounded-2xl px-5 py-4 border transition-colors ${active ? "bg-ink text-paper border-ink" : "border-ink/25 hover:border-ink"}`;
 
   return (
     <form ref={formRef} onSubmit={onSubmit} onFocusCapture={markStarted} onClickCapture={markStarted} noValidate className="relative">
@@ -315,7 +315,7 @@ export function InquiryForm({ locale, t, budgets, preselect, links, labels }: Pr
             </button>
           )}
         </div>
-        <button type="submit" disabled={status === "sending"} className="group inline-flex items-center gap-3 bg-ink px-8 py-4 text-paper transition-colors hover:bg-ochre-deep disabled:opacity-60">
+        <button type="submit" disabled={status === "sending"} className="group inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-paper transition-colors hover:bg-ochre-deep disabled:opacity-60">
           {step < total - 1 ? t.next : status === "sending" ? t.submitting : t.submit}
           <Arrow />
         </button>

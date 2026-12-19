@@ -72,7 +72,7 @@ export function ResourceGate({ locale, slug, t, f, privacyHref }: { locale: Loca
       <input tabIndex={-1} aria-hidden="true" autoComplete="off" className="hidden" value={hp} onChange={(e) => setHp(e.target.value)} />
       <Turnstile />
       {err && <p className="text-sm text-red-900" role="alert">{err}</p>}
-      <button type="submit" disabled={sending} className="group inline-flex items-center gap-3 bg-ink px-8 py-4 text-paper hover:bg-ochre-deep disabled:opacity-60">
+      <button type="submit" disabled={sending} className="group inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-paper hover:bg-ochre-deep disabled:opacity-60">
         {sending ? f.submitting : t.submit}<Arrow />
       </button>
     </form>
