@@ -457,3 +457,5 @@ grant execute on function public.submit_lead(text, jsonb), public.subscribe_news
   public.admin_settings(text, text, jsonb), public.stale_leads(text, int)
 to anon;
 alter default privileges in schema public revoke execute on functions from public, anon, authenticated;
+
+alter function private.clean(jsonb, text, int) set search_path = '';
