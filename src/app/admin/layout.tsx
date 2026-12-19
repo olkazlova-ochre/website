@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "OCHRE Admin", robots: { index: false
 export default function AdminRoot({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" dir="ltr" className={fontVariables}>
-      <body className="min-h-screen bg-paper text-ink">{children}</body>
+      <body className="theme-light min-h-screen bg-paper text-ink">{children}</body>
     </html>
   );
 }
