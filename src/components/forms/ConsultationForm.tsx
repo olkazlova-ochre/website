@@ -63,7 +63,7 @@ export function ConsultationForm({ locale, t, f, privacyHref }: { locale: Locale
         <legend className={labelCls}>{f.channel}</legend>
         <div className="flex flex-wrap gap-3 mt-2">
           {(["email", "whatsapp", "telegram"] as const).map((c) => (
-            <button key={c} type="button" aria-pressed={d.preferred_channel === c} onClick={() => set("preferred_channel", c)} className={`px-5 py-3 border ${d.preferred_channel === c ? "bg-ink text-paper border-ink" : "border-ink/25 hover:border-ink"}`}>{f.channels[c]}</button>
+            <button key={c} type="button" aria-pressed={d.preferred_channel === c} onClick={() => set("preferred_channel", c)} className={`rounded-full px-5 py-3 border ${d.preferred_channel === c ? "bg-ink text-paper border-ink" : "border-ink/25 hover:border-ink"}`}>{f.channels[c]}</button>
           ))}
         </div>
       </fieldset>
@@ -78,7 +78,7 @@ export function ConsultationForm({ locale, t, f, privacyHref }: { locale: Locale
       <input tabIndex={-1} aria-hidden="true" autoComplete="off" className="hidden" value={hp} onChange={(e) => setHp(e.target.value)} />
       <Turnstile />
       {formError && <p className="text-red-900" role="alert">{formError}</p>}
-      <button type="submit" disabled={state === "sending"} className="group inline-flex items-center gap-3 bg-ink px-8 py-4 text-paper hover:bg-ochre-deep disabled:opacity-60">
+      <button type="submit" disabled={state === "sending"} className="group inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-paper hover:bg-ochre-deep disabled:opacity-60">
         {state === "sending" ? f.submitting : t.submit}<Arrow />
       </button>
     </form>

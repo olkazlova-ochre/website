@@ -76,7 +76,7 @@ export function AuditTool({ locale, t, f, services, cta }: Props) {
   if (phase === "intro") return (
     <div className="space-y-6">
       <p className="text-sm text-muted border-s-2 border-ochre ps-4">{t.disclaimer}</p>
-      <button type="button" onClick={() => setPhase("quiz")} className="group inline-flex items-center gap-3 bg-ink px-8 py-4 text-paper hover:bg-ochre-deep">{t.start}<Arrow /></button>
+      <button type="button" onClick={() => setPhase("quiz")} className="group inline-flex items-center gap-3 rounded-full bg-ink px-8 py-4 text-paper hover:bg-ochre-deep">{t.start}<Arrow /></button>
     </div>
   );
 
@@ -90,7 +90,7 @@ export function AuditTool({ locale, t, f, services, cta }: Props) {
         <p className="display mt-12 text-3xl md:text-4xl min-h-[6rem]" aria-live="polite">{q.q}</p>
         <div className="mt-10 grid gap-3 sm:grid-cols-5" role="group" aria-label={q.q}>
           {t.scale.map((label, v) => (
-            <button key={label} type="button" onClick={() => answer(v)} aria-pressed={answers[q.key] === v} className={`px-4 py-4 border text-sm transition-colors ${answers[q.key] === v ? "bg-ink text-paper border-ink" : "border-ink/25 hover:border-ink"}`}>{label}</button>
+            <button key={label} type="button" onClick={() => answer(v)} aria-pressed={answers[q.key] === v} className={`rounded-2xl px-4 py-4 border text-sm transition-colors ${answers[q.key] === v ? "bg-ink text-paper border-ink" : "border-ink/25 hover:border-ink"}`}>{label}</button>
           ))}
         </div>
         {idx > 0 && <button type="button" onClick={() => setIdx(idx - 1)} className="mt-8 text-sm underline decoration-ochre underline-offset-4">{f.back}</button>}
@@ -153,7 +153,7 @@ export function AuditTool({ locale, t, f, services, cta }: Props) {
             <label className="md:col-span-2 flex items-start gap-3 text-sm text-ink-soft"><input type="checkbox" checked={form.marketing_consent} onChange={(e) => setForm({ ...form, marketing_consent: e.target.checked })} className="mt-1 h-4 w-4 accent-[var(--color-ochre)]" /><span>{f.marketingConsent}</span></label>
             <div className="md:col-span-2"><Turnstile /></div>
             {err && <p className="md:col-span-2 text-sm text-red-900" role="alert">{err}</p>}
-            <div className="md:col-span-2"><button type="submit" disabled={mail === "sending"} className="group inline-flex items-center gap-3 bg-ink px-7 py-3.5 text-paper hover:bg-ochre-deep disabled:opacity-60">{mail === "sending" ? f.submitting : t.emailSubmit}<Arrow /></button></div>
+            <div className="md:col-span-2"><button type="submit" disabled={mail === "sending"} className="group inline-flex items-center gap-3 rounded-full bg-ink px-7 py-3.5 text-paper hover:bg-ochre-deep disabled:opacity-60">{mail === "sending" ? f.submitting : t.emailSubmit}<Arrow /></button></div>
           </form>
         )}
       </div>

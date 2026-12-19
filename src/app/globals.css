@@ -1,6 +1,40 @@
 @import "tailwindcss";
 
 @theme {
+  /* Signal palette. Token names are kept from v1 so every page follows:
+     "paper" = page background (night), "ink" = main text (bone). */
+  --color-ink: #ede6da;
+  --color-ink-soft: #c9c0b2;
+  --color-paper: #0f0e0d;
+  --color-paper-deep: #181614;
+  --color-sand: #5b544b;
+  --color-ochre: #e09a4c;
+  --color-ochre-deep: #e0a35e;
+  --color-ochre-light: #f0b56b;
+  --color-oxblood: #7a2630;
+  --color-muted: #a59c8e;
+  --color-line: #34302c;
+  --font-display: var(--font-display-latin), system-ui, sans-serif;
+  --font-sans: var(--font-body-latin), system-ui, sans-serif;
+  --font-accent: var(--font-accent-latin), Georgia, serif;
+  --font-mono: var(--font-mono-latin), ui-monospace, monospace;
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* Light (bone) bands: anything painted with bg-ink flips its accents to stay legible. */
+.bg-ink .accent { color: #9a4f1e; }
+.bg-ink {
+  --color-ochre-light: #9a4f1e;
+  --color-ochre-deep: #8a4517;
+  --color-muted: #5f574d;
+}
+
+/* The admin panel keeps the calm light theme. */
+.theme-light {
   --color-ink: #16120e;
   --color-ink-soft: #2a241e;
   --color-paper: #f4efe6;
@@ -11,12 +45,6 @@
   --color-ochre-light: #e2a45a;
   --color-muted: #6b6157;
   --color-line: #d6cbbb;
-  --font-display: var(--font-display-latin), "Times New Roman", serif;
-  --font-sans: var(--font-body-latin), system-ui, sans-serif;
-  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-:root {
   color-scheme: light;
 }
 
@@ -28,14 +56,19 @@ html {
   scroll-behavior: smooth;
 }
 
+html, body {
+  overflow-x: clip;
+}
+
 body {
   font-family: var(--font-sans);
 }
 
 /* Arabic: dedicated typefaces, slightly larger size and looser leading for legibility. */
 html[lang="ar"] {
-  --font-display: var(--font-display-arabic), var(--font-display-latin), serif;
+  --font-display: var(--font-display-arabic), var(--font-body-arabic), sans-serif;
   --font-sans: var(--font-body-arabic), var(--font-body-latin), system-ui, sans-serif;
+  --font-accent: var(--font-display-arabic), serif;
 }
 html[lang="ar"] body {
   font-size: 1.0625rem;
@@ -44,23 +77,59 @@ html[lang="ar"] body {
 html[lang="ar"] .display {
   letter-spacing: 0;
   line-height: 1.35;
+  font-weight: 500;
+}
+
+.display {
+  letter-spacing: 0;
+  line-height: 1.35;
 }
 
 .display {
   font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  overflow-wrap: break-word;
+  hyphens: manual;
+}
+.display strong, .display b { font-weight: 600; }
+
+/* Accent words: Playfair italic, ember ochre. */
+.accent {
+  font-family: var(--font-accent);
+  font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: var(--color-ochre);
+}
+html[lang="ar"] .accent { font-style: normal; }
+
+/* Outline display word. */
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-ink);
+  font-weight: 600;
 }
 
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+html[lang="ar"] .mono { letter-spacing: 0; font-family: var(--font-sans); font-size: 0.85rem; text-transform: none; }
+
 .eyebrow {
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-ochre-deep);
 }
 html[lang="ar"] .eyebrow {
   letter-spacing: 0;
+  font-family: var(--font-sans);
   font-size: 0.875rem;
 }
 
@@ -78,8 +147,8 @@ html[lang="ar"] .eyebrow {
 }
 
 ::selection {
-  background: var(--color-ochre-light);
-  color: var(--color-ink);
+  background: var(--color-ochre);
+  color: #0f0e0d;
 }
 
 :focus-visible {
@@ -98,13 +167,19 @@ html[lang="ar"] .eyebrow {
 .rise-2 { animation-delay: 0.12s; }
 .rise-3 { animation-delay: 0.24s; }
 
+/* Hero planet: orbits turn slowly. */
+@keyframes spin { to { transform: rotate(360deg); } }
+.orb { animation: spin 60s linear infinite; transform-box: view-box; transform-origin: 50% 50%; }
+@keyframes halo { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.85; } }
+.halo { animation: halo 8s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rise { animation: none; }
+  .rise, .orb, .halo { animation: none; }
 }
 
 .grain {
-  background-image: radial-gradient(rgba(22, 18, 14, 0.05) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(237, 230, 218, 0.045) 1px, transparent 1px);
   background-size: 3px 3px;
 }
 
