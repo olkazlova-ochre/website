@@ -12,7 +12,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     { href: p("/studio"), label: dict.nav.studio },
     { href: p("/services"), label: dict.nav.services },
     { href: p("/work"), label: dict.nav.work },
-    { href: p("/insights"), label: dict.nav.insights },
+    { href: p("/blog"), label: dict.nav.blog },
     { href: p("/resources"), label: dict.nav.resources },
     { href: p("/contact"), label: dict.nav.contact },
   ];

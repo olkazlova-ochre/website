@@ -10,7 +10,7 @@ import { hasLocale, siteUrl, type Locale } from "@/lib/i18n";
  * Telegram bot webhook. Telegram sends the secret configured with setWebhook in the
  * X-Telegram-Bot-Api-Secret-Token header; requests without it are rejected.
  */
-const SERVICE_IDS: string[][] = [["brand_identity"], ["website_design", "website_development"], ["ux_ui", "digital_product"], ["motion_3d", "ai_solutions"], []];
+const SERVICE_IDS: string[][] = [["brand_identity"], ["website_design", "website_development", "ux_ui", "digital_product"], ["data_storytelling", "presentations"], ["motion_3d", "event_design", "ai_solutions"], []];
 
 type Conv = { chat_id: number; language: string | null; state: string; data: Record<string, unknown>; lead_id: string | null };
 

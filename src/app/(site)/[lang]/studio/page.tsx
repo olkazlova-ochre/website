@@ -2,7 +2,7 @@ import { meta, resolve } from "@/lib/page";
 import { Container, PageHero, SectionLabel } from "@/components/ui";
 import { CtaLink } from "@/components/CtaLink";
 
-export const generateMetadata = ({ params }: PageProps<"/[lang]/studio">) => meta(params, "/studio", (d) => ({ title: d.nav.studio, description: d.studio.lead }));
+export const generateMetadata = ({ params }: PageProps<"/[lang]/studio">) => meta(params, "/studio", (d) => d.seo.studio);
 
 export default async function Studio({ params }: PageProps<"/[lang]/studio">) {
   const { locale, dict } = await resolve(params);

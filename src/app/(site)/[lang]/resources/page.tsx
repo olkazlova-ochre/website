@@ -2,7 +2,7 @@ import { meta, resolve } from "@/lib/page";
 import { Container, PageHero, CardLink } from "@/components/ui";
 import { CtaLink } from "@/components/CtaLink";
 
-export const generateMetadata = ({ params }: PageProps<"/[lang]/resources">) => meta(params, "/resources", (d) => ({ title: d.resources.title, description: d.resources.lead }));
+export const generateMetadata = ({ params }: PageProps<"/[lang]/resources">) => meta(params, "/resources", (d) => d.seo.resources);
 
 export default async function Resources({ params }: PageProps<"/[lang]/resources">) {
   const { locale, dict } = await resolve(params);

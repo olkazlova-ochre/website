@@ -1,12 +1,12 @@
 import { meta, resolve } from "@/lib/page";
 import { Container, PageHero } from "@/components/ui";
 import { CtaLink } from "@/components/CtaLink";
+import { JsonLd, breadcrumbs, faqPage } from "@/lib/seo";
 
-export const generateMetadata = ({ params }: PageProps<"/[lang]/faq">) => meta(params, "/faq", (d) => ({ title: d.faq.title, description: d.faq.lead }));
+export const generateMetadata = ({ params }: PageProps<"/[lang]/faq">) => meta(params, "/faq", (d) => d.seo.faq);
 
 export default async function Faq({ params }: PageProps<"/[lang]/faq">) {
   const { locale, dict } = await resolve(params);
-  const jsonLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: dict.faq.items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })) };
   return (
     <>
       <PageHero eyebrow="FAQ" title={dict.faq.title} lead={dict.faq.lead} />
@@ -27,7 +27,7 @@ export default async function Faq({ params }: PageProps<"/[lang]/faq">) {
           <CtaLink href={`/${locale}/consultation`} cta="book" location="faq" variant="text">{dict.cta.book}</CtaLink>
         </div>
       </Container>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={[faqPage(dict.faq.items), breadcrumbs(locale, dict, [{ name: dict.footer.faq, path: "/faq" }])]} />
     </>
   );
 }

@@ -4,7 +4,7 @@ import { telegramLink, whatsappLink } from "@/lib/contact";
 import { Container, PageHero } from "@/components/ui";
 import { CtaLink } from "@/components/CtaLink";
 
-export const generateMetadata = ({ params }: PageProps<"/[lang]/contact">) => meta(params, "/contact", (d) => ({ title: d.nav.contact, description: d.contact.lead }));
+export const generateMetadata = ({ params }: PageProps<"/[lang]/contact">) => meta(params, "/contact", (d) => d.seo.contact);
 
 export default async function Contact({ params }: PageProps<"/[lang]/contact">) {
   const { locale, dict } = await resolve(params);

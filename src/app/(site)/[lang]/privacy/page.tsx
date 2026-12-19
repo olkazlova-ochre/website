@@ -1,7 +1,7 @@
 import { meta, resolve } from "@/lib/page";
 import { Container } from "@/components/ui";
 
-export const generateMetadata = ({ params }: PageProps<"/[lang]/privacy">) => meta(params, "/privacy", (d) => ({ title: d.privacy.title }));
+export const generateMetadata = ({ params }: PageProps<"/[lang]/privacy">) => meta(params, "/privacy", (d) => d.seo.privacy);
 
 export default async function Privacy({ params }: PageProps<"/[lang]/privacy">) {
   const { dict } = await resolve(params);

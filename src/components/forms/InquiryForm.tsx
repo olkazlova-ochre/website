@@ -21,7 +21,7 @@ type Props = {
 };
 
 const STORAGE_KEY = "ochre_inquiry_draft";
-const SERVICE_IDS = ["brand_identity", "website_design", "website_development", "ux_ui", "digital_product", "creative_direction", "motion_3d", "ai_solutions", "other"] as const;
+const SERVICE_IDS = ["brand_identity", "website_design", "website_development", "ux_ui", "digital_product", "data_storytelling", "presentations", "event_design", "motion_3d", "ai_solutions", "creative_direction", "other"] as const;
 const TIMELINES = ["immediately", "2_weeks", "1_month", "3_months", "flexible"] as const;
 
 type Data = {

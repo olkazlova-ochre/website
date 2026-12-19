@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getDictionary } from "@/lib/dictionaries";
-import { alternates, hasLocale, locales } from "@/lib/i18n";
+import { alternates, hasLocale, locales, ogLocale, siteUrl } from "@/lib/i18n";
+import { JsonLd, breadcrumbs, faqPage } from "@/lib/seo";
 import { resolve } from "@/lib/page";
 import { getPublicSettings } from "@/lib/server/db";
 import { whatsappLink } from "@/lib/contact";
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/services/[
   if (!hasLocale(lang)) return {};
   const s = getDictionary(lang).services.items.find((x) => x.slug === slug);
   if (!s) return {};
-  return { title: s.name, description: s.short, alternates: alternates(lang, `/services/${slug}`) };
+  return { title: s.seoTitle, description: s.seoDescription, alternates: alternates(lang, `/services/${slug}`), openGraph: { title: s.seoTitle, description: s.seoDescription, locale: ogLocale[lang], url: `${siteUrl()}/${lang}/services/${slug}` } };
 }
 
 export default async function ServicePage({ params }: PageProps<"/[lang]/services/[slug]">) {
@@ -59,6 +60,22 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
           </div>
         </div>
       </Container>
+      {s.faq.length > 0 && (
+        <Container className="pb-24 max-w-4xl">
+          <SectionLabel>{dict.services.faqLabel}</SectionLabel>
+          <div className="mt-8 divide-y divide-line border-y border-line">
+            {s.faq.map((f) => (
+              <details key={f.q} className="group py-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-xl">
+                  {f.q}
+                  <span className="text-ochre text-2xl transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                </summary>
+                <p className="mt-4 text-ink-soft leading-relaxed text-lg">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </Container>
+      )}
       <section className="bg-paper-deep">
         <Container className="py-20">
           <SectionLabel>{dict.services.relatedLabel}</SectionLabel>
@@ -67,6 +84,23 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
           </div>
         </Container>
       </section>
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: s.name,
+            serviceType: s.name,
+            description: s.intro,
+            url: `${siteUrl()}/${locale}/services/${slug}`,
+            provider: { "@id": `${siteUrl()}/#organization` },
+            areaServed: "Worldwide",
+            availableLanguage: ["en", "ru", "ar"],
+          },
+          faqPage(s.faq),
+          breadcrumbs(locale, dict, [{ name: dict.nav.services, path: "/services" }, { name: s.name, path: `/services/${slug}` }]),
+        ]}
+      />
     </>
   );
 }

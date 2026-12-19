@@ -6,11 +6,15 @@ import type { Locale } from "@/lib/i18n";
 import { CtaLink } from "./CtaLink";
 import { track } from "@/lib/analytics";
 
+const W = "websites-digital-products";
 const map: Record<string, Record<string, string>> = {
-  new: { nothing: "brand-identity", brand: "websites", both: "websites" },
-  refresh: { nothing: "brand-identity", brand: "websites", both: "brand-identity" },
-  convert: { nothing: "websites", brand: "websites", both: "websites" },
-  product: { nothing: "digital-products", brand: "digital-products", both: "digital-products" },
+  new: { nothing: "brand-identity", brand: W, both: W },
+  refresh: { nothing: "brand-identity", brand: W, both: "brand-identity" },
+  convert: { nothing: W, brand: W, both: W },
+  product: { nothing: W, brand: W, both: W },
+  data: { nothing: "data-presentations", brand: "data-presentations", both: "data-presentations" },
+  pitch: { nothing: "data-presentations", brand: "data-presentations", both: "data-presentations" },
+  event: { nothing: "creative-technology", brand: "creative-technology", both: "creative-technology" },
   wow: { nothing: "creative-technology", brand: "creative-technology", both: "creative-technology" },
 };
 

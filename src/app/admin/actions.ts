@@ -130,3 +130,14 @@ export async function testTelegram() {
   revalidatePath("/admin/integrations");
   revalidatePath("/admin/logs");
 }
+
+export async function setPostStatus(form: FormData) {
+  await requireAdmin();
+  const group = String(form.get("group") || "");
+  const status = String(form.get("status") || "");
+  if (!/^[0-9a-f-]{36}$/.test(group) || !["published", "hidden"].includes(status)) return;
+  await rpc("admin_set_post_status", { p_group: group, p_status: status });
+  await logAutomation("blog", "status", "success", null, `Article ${group} set to ${status} by admin`);
+  revalidateTag("blog", { expire: 0 });
+  revalidatePath("/admin/blog");
+}

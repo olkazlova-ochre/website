@@ -18,6 +18,18 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      { source: "/:lang(en|ru|ar)/insights", destination: "/:lang/blog", permanent: true },
+      { source: "/:lang(en|ru|ar)/insights/:slug", destination: "/:lang/blog/:slug", permanent: true },
+      { source: "/:lang(en|ru|ar)/services/websites", destination: "/:lang/services/websites-digital-products", permanent: true },
+      { source: "/:lang(en|ru|ar)/services/digital-products", destination: "/:lang/services/websites-digital-products", permanent: true },
+      { source: "/:lang(en|ru|ar)/services/brand-and-digital", destination: "/:lang/services/brand-identity", permanent: true },
+      { source: "/:lang(en|ru|ar)/services/data-storytelling", destination: "/:lang/services/data-presentations", permanent: true },
+      { source: "/:lang(en|ru|ar)/services/presentations", destination: "/:lang/services/data-presentations", permanent: true },
+      { source: "/:lang(en|ru|ar)/services/event-design", destination: "/:lang/services/creative-technology", permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
