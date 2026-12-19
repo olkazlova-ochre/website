@@ -38,7 +38,7 @@ export function Footer({ locale, dict, contact }: { locale: Locale; dict: Dictio
             <ul className="[&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
               <li><Link href={p("/services")} className="hover:text-ochre">{dict.nav.services}</Link></li>
               <li><Link href={p("/work")} className="hover:text-ochre">{dict.nav.work}</Link></li>
-              <li><Link href={p("/insights")} className="hover:text-ochre">{dict.nav.insights}</Link></li>
+              <li><Link href={p("/blog")} className="hover:text-ochre">{dict.nav.blog}</Link></li>
               <li><Link href={p("/resources")} className="hover:text-ochre">{dict.nav.resources}</Link></li>
               <li><Link href={p("/audit")} className="hover:text-ochre">{dict.footer.audit}</Link></li>
             </ul>

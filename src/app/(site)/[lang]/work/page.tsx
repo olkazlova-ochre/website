@@ -2,7 +2,7 @@ import { meta, resolve } from "@/lib/page";
 import { Container, PageHero } from "@/components/ui";
 import { CtaLink } from "@/components/CtaLink";
 
-export const generateMetadata = ({ params }: PageProps<"/[lang]/work">) => meta(params, "/work", (d) => ({ title: d.work.title, description: d.work.lead }));
+export const generateMetadata = ({ params }: PageProps<"/[lang]/work">) => meta(params, "/work", (d) => d.seo.work);
 
 /**
  * Portfolio. Case studies are only published with real client permission,

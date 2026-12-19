@@ -3,7 +3,7 @@ import { Container, PageHero, CardLink } from "@/components/ui";
 import { CtaLink } from "@/components/CtaLink";
 import { ServiceSelector } from "@/components/ServiceSelector";
 
-export const generateMetadata = ({ params }: PageProps<"/[lang]/services">) => meta(params, "/services", (d) => ({ title: d.services.title, description: d.services.lead }));
+export const generateMetadata = ({ params }: PageProps<"/[lang]/services">) => meta(params, "/services", (d) => d.seo.services);
 
 export default async function Services({ params }: PageProps<"/[lang]/services">) {
   const { locale, dict } = await resolve(params);

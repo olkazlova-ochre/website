@@ -4,7 +4,7 @@ import { Container } from "@/components/ui";
 import { CtaLink } from "@/components/CtaLink";
 import { ConsultationForm } from "@/components/forms/ConsultationForm";
 
-export const generateMetadata = ({ params }: PageProps<"/[lang]/consultation">) => meta(params, "/consultation", (d) => ({ title: d.consultation.title, description: d.consultation.lead }));
+export const generateMetadata = ({ params }: PageProps<"/[lang]/consultation">) => meta(params, "/consultation", (d) => d.seo.consultation);
 
 export default async function Consultation({ params }: PageProps<"/[lang]/consultation">) {
   const { locale, dict } = await resolve(params);

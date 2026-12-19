@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { resolve } from "@/lib/page";
+import { meta, resolve } from "@/lib/page";
+import { listPosts } from "@/lib/blog/data";
+import { formatDate, readingTime } from "@/lib/native/format";
+import { polish } from "@/lib/native/typography";
 import { Container, SectionLabel, CardLink, Orbits } from "@/components/ui";
 import { CtaLink, Arrow } from "@/components/CtaLink";
 import { PlanetMark } from "@/components/Logo";
@@ -42,8 +45,13 @@ function HeroPlanet() {
   );
 }
 
+export const revalidate = 600;
+
+export const generateMetadata = ({ params }: PageProps<"/[lang]">) => meta(params, "/", (d) => d.seo.home, { absoluteTitle: true, rss: true });
+
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { locale, dict } = await resolve(params);
+  const posts = (await listPosts(locale, 4)).slice(0, 4);
   const h = dict.home;
   const p = (s: string) => `/${locale}${s}`;
   return (
@@ -84,6 +92,25 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <p className="mt-6 max-w-2xl text-lg text-ink-soft leading-relaxed">{h.introText}</p>
             <div className="mt-8"><CtaLink href={p("/studio")} cta="studio" location="home_intro" variant="text">{dict.nav.studio}</CtaLink></div>
           </div>
+        </Container>
+      </section>
+
+      {/* Audience */}
+      <section className="border-t border-line">
+        <Container className="py-24 md:py-32">
+          <div className="grid gap-10 lg:grid-cols-12 mb-14">
+            <div className="lg:col-span-4"><SectionLabel>{h.audienceLabel}</SectionLabel></div>
+            <h2 className="lg:col-span-8 display text-[2rem] sm:text-5xl md:text-6xl"><Accented text={h.audienceTitle} /></h2>
+          </div>
+          <ul className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-2 lg:grid-cols-4">
+            {h.audiences.map((a, i) => (
+              <li key={a.title} className="bg-paper p-7 md:p-8">
+                <span className="mono text-ochre">{String(i + 1).padStart(2, "0")} /</span>
+                <h3 className="display mt-8 text-2xl">{a.title}</h3>
+                <p className="mt-3 text-ink-soft leading-relaxed">{a.text}</p>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
@@ -180,20 +207,23 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </Container>
       </section>
 
-      {/* Insights */}
-      <section className="border-t border-line bg-paper-deep">
+      {/* Blog */}
+      {posts.length > 0 && <section className="border-t border-line bg-paper-deep">
         <Container className="py-24 md:py-32">
           <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
-            <h2 className="display text-[2rem] sm:text-5xl md:text-6xl">{dict.insights.title}</h2>
-            <Link href={p("/insights")} className="inline-flex min-h-11 items-center text-sm underline decoration-ochre underline-offset-4">{dict.cta.readMore}</Link>
+            <div>
+              <p className="eyebrow">{h.blogLabel}</p>
+              <h2 className="display mt-4 text-[2rem] sm:text-5xl md:text-6xl"><Accented text={h.blogTitle} /></h2>
+            </div>
+            <Link href={p("/blog")} className="inline-flex min-h-11 items-center text-sm underline decoration-ochre underline-offset-4">{dict.cta.readMore}</Link>
           </div>
           <div className="grid gap-x-12 md:grid-cols-2">
-            {dict.insights.articles.map((a) => (
-              <CardLink key={a.slug} href={p(`/insights/${a.slug}`)} title={a.title} text={a.excerpt} meta={`${a.minutes} ${dict.insights.minRead}`} />
+            {posts.map((a) => (
+              <CardLink key={a.id} href={p(`/blog/${a.slug}`)} title={polish(a.title, locale)} text={polish(a.excerpt || a.description, locale)} meta={`${formatDate(locale, a.published_at)} · ${readingTime(locale, a.reading_minutes)}`} />
             ))}
           </div>
         </Container>
-      </section>
+      </section>}
 
       {/* Closing */}
       <section className="relative overflow-hidden border-t border-line">

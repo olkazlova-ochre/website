@@ -11,6 +11,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactDock } from "@/components/ContactDock";
 import { AnalyticsTracker } from "@/components/AnalyticsTracker";
+import { JsonLd, siteGraph } from "@/lib/seo";
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -29,6 +30,11 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     alternates: alternates(lang, "/"),
     openGraph: { siteName: "OCHRE", locale: ogLocale[lang], type: "website", title: d.meta.title, description: d.meta.description },
     twitter: { card: "summary_large_image" },
+    verification: {
+      ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+      ...(process.env.YANDEX_VERIFICATION ? { yandex: process.env.YANDEX_VERIFICATION } : {}),
+      ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
+    },
   };
 }
 
@@ -42,14 +48,6 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
   const topics: Record<string, string> = {};
   for (const s of dict.services.items) topics[s.slug] = s.name;
 
-  const orgJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: "OCHRE",
-    url: `${siteUrl()}/${lang}`,
-    description: dict.meta.description,
-    knowsLanguage: ["en", "ru", "ar"],
-  };
 
   return (
     <html lang={lang} dir={dirOf(lang)} className={fontVariables}>
@@ -69,7 +67,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
         />
         <AnalyticsTracker />
         <Analytics />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+        <JsonLd data={siteGraph(lang, dict, { telegram: tg, email: c.email })} />
       </body>
     </html>
   );

@@ -3,7 +3,7 @@ import { getPublicSettings, localizedBudgets } from "@/lib/server/db";
 import { Container } from "@/components/ui";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 
-export const generateMetadata = ({ params }: PageProps<"/[lang]/start">) => meta(params, "/start", (d) => ({ title: d.form.title, description: d.form.lead }));
+export const generateMetadata = ({ params }: PageProps<"/[lang]/start">) => meta(params, "/start", (d) => d.seo.start);
 
 export default async function Start({ params, searchParams }: PageProps<"/[lang]/start">) {
   const { locale, dict } = await resolve(params);
@@ -25,7 +25,7 @@ export default async function Start({ params, searchParams }: PageProps<"/[lang]
           t={dict.form}
           budgets={localizedBudgets(settings, dict.form.budgetLabels, locale)}
           preselect={preselect}
-          links={{ privacy: p("/privacy"), insights: p("/insights"), resources: p("/resources"), audit: p("/audit") }}
+          links={{ privacy: p("/privacy"), insights: p("/blog"), resources: p("/resources"), audit: p("/audit") }}
           labels={{ explore: dict.form.successExplore, resources: dict.nav.resources, audit: dict.footer.audit }}
         />
       </div>

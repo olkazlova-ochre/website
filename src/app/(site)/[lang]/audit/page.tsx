@@ -2,7 +2,7 @@ import { meta, resolve } from "@/lib/page";
 import { Container } from "@/components/ui";
 import { AuditTool } from "@/components/AuditTool";
 
-export const generateMetadata = ({ params }: PageProps<"/[lang]/audit">) => meta(params, "/audit", (d) => ({ title: d.audit.title, description: d.audit.lead }));
+export const generateMetadata = ({ params }: PageProps<"/[lang]/audit">) => meta(params, "/audit", (d) => d.seo.audit);
 
 export default async function Audit({ params }: PageProps<"/[lang]/audit">) {
   const { locale, dict } = await resolve(params);
