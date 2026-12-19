@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { getDictionary } from "@/lib/dictionaries";
 import { hasLocale, localeNames, locales, ogLocale, siteUrl, type Locale } from "@/lib/i18n";
 import { resolve } from "@/lib/page";
-import { getPost } from "@/lib/blog/data";
+import { getPost, postIndex } from "@/lib/blog/data";
 import { Markdown } from "@/lib/blog/markdown";
 import { formatDate, readingTime } from "@/lib/native/format";
 import { polish } from "@/lib/native/typography";
@@ -46,7 +46,14 @@ export default async function Article({ params }: PageProps<"/[lang]/blog/[slug]
   const { slug } = await params;
   const { locale, dict } = await resolve(params);
   const a = await getPost(locale, slug);
-  if (!a) notFound();
+  if (!a) {
+    // The language switcher keeps the slug; send readers to this article's version in their language.
+    const index = await postIndex();
+    const source = index.find((e) => e.slug === slug);
+    const target = source && index.find((e) => e.group_id === source.group_id && e.lang === locale);
+    if (target) permanentRedirect(`/${locale}/blog/${target.slug}`);
+    notFound();
+  }
   const p = (s: string) => polish(s, locale);
   const url = `${siteUrl()}/${locale}/blog/${slug}`;
   const others = locales.filter((l) => l !== locale && a.alternates[l]);
